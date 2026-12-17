@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does this car cost? A small regression</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    line-height: 1.5; color: #1b1b1b; background: #fdfcfa;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 .35rem; }
+  .sub { color: #5a5a5a; margin: 0 0 1.75rem; }
+  form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  label { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; color: #444; }
+  input, select {
+    font: inherit; padding: .45rem .5rem; border: 1px solid #cfcac2; border-radius: 6px;
+    background: #fff; color: #1b1b1b;
+  }
+  .result { margin: 2rem 0 0; padding: 1.25rem 1.4rem; border: 1px solid #e2ddd5; border-radius: 10px; background: #fff; }
+  .price { font-size: 2.1rem; font-weight: 650; margin: 0; }
+  .band { margin: .4rem 0 0; color: #444; font-size: .92rem; }
+  .note { margin: 1.4rem 0 0; color: #5a5a5a; font-size: .85rem; }
+  footer { margin-top: 2rem; font-size: .82rem; color: #6b6b6b; }
+  a { color: #1552b8; }
+</style>
+</head>
+<body>
+<h1>What does this car cost?</h1>
+<p class="sub">A regression trained on 201 real cars. Move the numbers and the estimate changes; the model is the one in the repo, running here in your browser.</p>
+
+<form id="car-form">
+  <label>Curb weight (lb)<input type="number" data-numeric="curb-weight" min="1400" max="4100" step="1"></label>
+  <label>Engine size (cu in)<input type="number" data-numeric="engine-size" min="60" max="330" step="1"></label>
+  <label>Horsepower<input type="number" data-numeric="horsepower" min="45" max="290" step="1"></label>
+  <label>Wheel base (in)<input type="number" data-numeric="wheel-base" min="86" max="121" step="0.1"></label>
+  <label>Length (in)<input type="number" data-numeric="length" min="140" max="210" step="0.1"></label>
+  <label>Width (in)<input type="number" data-numeric="width" min="60" max="73" step="0.1"></label>
+  <label>Height (in)<input type="number" data-numeric="height" min="47" max="60" step="0.1"></label>
+  <label>City mpg<input type="number" data-numeric="city-mpg" min="13" max="50" step="1"></label>
+  <label>Highway mpg<input type="number" data-numeric="highway-mpg" min="16" max="55" step="1"></label>
+  <label>Body style<select data-categorical="body-style"></select></label>
+  <label>Drive wheels<select data-categorical="drive-wheels"></select></label>
+  <label>Cylinders<select data-categorical="num-of-cylinders"></select></label>
+  <label>Fuel<select data-categorical="fuel-type"></select></label>
+  <label>Aspiration<select data-categorical="aspiration"></select></label>
+  <label>Engine type<select data-categorical="engine-type"></select></label>
+  <label>Fuel system<select data-categorical="fuel-system"></select></label>
+  <label>Doors<select data-categorical="num-of-doors"></select></label>
+</form>
+
+<div class="result">
+  <p class="price" id="price">-</p>
+  <p class="band" id="band"></p>
+</div>
+
+<p class="note" id="note">Loading the model...</p>
+
+<footer>
+  Data: the UCI Automobile data set (1985 US market, 205 cars, 4 without a price dropped). Prices are 1985 dollars, so read the estimate as a shape, not a quote. Source and full numbers in the repo README.
+</footer>
+
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

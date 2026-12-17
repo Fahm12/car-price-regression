@@ -1,0 +1,218 @@
+{
+ "target": "price in USD, 1985 US market",
+ "defaults": {
+  "numeric": {
+   "wheel-base": 102.4,
+   "length": 175.6,
+   "width": 66.5,
+   "height": 54.9,
+   "curb-weight": 2480.0,
+   "engine-size": 110.0,
+   "horsepower": 73.0,
+   "city-mpg": 30.0,
+   "highway-mpg": 33.0
+  },
+  "categorical": {
+   "fuel-type": "diesel",
+   "aspiration": "turbo",
+   "num-of-doors": "four",
+   "body-style": "sedan",
+   "drive-wheels": "fwd",
+   "engine-type": "ohc",
+   "num-of-cylinders": "four",
+   "fuel-system": "idi"
+  }
+ },
+ "numeric": [
+  {
+   "name": "wheel-base",
+   "mean": 98.81937500000001,
+   "scale": 6.147514709976302,
+   "coef": 68.68671567434042
+  },
+  {
+   "name": "length",
+   "mean": 174.48937499999997,
+   "scale": 12.177974979830385,
+   "coef": -745.4977658230634
+  },
+  {
+   "name": "width",
+   "mean": 65.98437499999994,
+   "scale": 2.1578504024549536,
+   "coef": 1168.090314358005
+  },
+  {
+   "name": "height",
+   "mean": 53.69812499999999,
+   "scale": 2.467956438913581,
+   "coef": 180.81646493791456
+  },
+  {
+   "name": "curb-weight",
+   "mean": 2580.80625,
+   "scale": 525.1929704508024,
+   "coef": 2294.9031503903566
+  },
+  {
+   "name": "engine-size",
+   "mean": 128.8375,
+   "scale": 42.961739882714234,
+   "coef": 1274.6253637257423
+  },
+  {
+   "name": "horsepower",
+   "mean": 105.61392405063292,
+   "scale": 38.822009398223464,
+   "coef": 2920.5375004418174
+  },
+  {
+   "name": "city-mpg",
+   "mean": 24.8625,
+   "scale": 6.394809907260729,
+   "coef": -2434.1409478030405
+  },
+  {
+   "name": "highway-mpg",
+   "mean": 30.3625,
+   "scale": 6.811284295197196,
+   "coef": 2472.503569891773
+  }
+ ],
+ "categorical": [
+  {
+   "name": "fuel-type",
+   "coefs": {
+    "diesel": 944.1862155290155,
+    "gas": -944.1862155289957
+   }
+  },
+  {
+   "name": "aspiration",
+   "coefs": {
+    "std": -274.37286724077273,
+    "turbo": 274.3728672407689
+   }
+  },
+  {
+   "name": "num-of-doors",
+   "coefs": {
+    "four": 1084.2414987880773,
+    "two": 811.5651428693667
+   }
+  },
+  {
+   "name": "body-style",
+   "coefs": {
+    "convertible": 3102.2470807331924,
+    "hardtop": 223.35684304451263,
+    "hatchback": -1266.9905174441378,
+    "sedan": -529.3270620979765,
+    "wagon": -1529.2863442355465
+   }
+  },
+  {
+   "name": "drive-wheels",
+   "coefs": {
+    "4wd": -261.3923819126205,
+    "fwd": -231.90682543778468,
+    "rwd": 493.29920735036035
+   }
+  },
+  {
+   "name": "engine-type",
+   "coefs": {
+    "dohc": -327.69981134890446,
+    "l": 884.298873434756,
+    "ohc": 2870.8354459775856,
+    "ohcf": 4015.1146416896563,
+    "ohcv": -6610.397693952803,
+    "rotor": -832.1514558003114
+   }
+  },
+  {
+   "name": "num-of-cylinders",
+   "coefs": {
+    "eight": 12348.646486409134,
+    "five": -3943.5407157718582,
+    "four": -6735.672850659323,
+    "six": -2042.3737893976734,
+    "twelve": 1205.0923252199498,
+    "two": -832.1514558003109
+   }
+  },
+  {
+   "name": "fuel-system",
+   "coefs": {
+    "1bbl": 2255.7514243933883,
+    "2bbl": 1315.8197308202587,
+    "4bbl": 74.38372747759786,
+    "idi": 944.1862155290091,
+    "mfi": -3444.5882788157796,
+    "mpfi": 564.9124924195443,
+    "spdi": -2303.1141605000357,
+    "spfi": 592.6488486760076
+   }
+  }
+ ],
+ "intercept": 16973.054572805682,
+ "metrics": {
+  "n_train": 160,
+  "n_test": 41,
+  "median_price": 10698.0,
+  "baseline_mae": 4853.804878048781,
+  "linear_mae": 1859.3457846453377,
+  "linear_rmse": 2810.865739565159,
+  "linear_r2": 0.8454933706270481,
+  "forest_mae": 1493.6844541231123,
+  "forest_rmse": 2175.330498456325,
+  "forest_r2": 0.9074625747427504,
+  "cv_linear_mae": 2075.567203672776,
+  "cv_forest_mae": 1560.255823792102
+ },
+ "features": [
+  "wheel-base",
+  "length",
+  "width",
+  "height",
+  "curb-weight",
+  "engine-size",
+  "horsepower",
+  "city-mpg",
+  "highway-mpg",
+  "fuel-type=diesel",
+  "fuel-type=gas",
+  "aspiration=std",
+  "aspiration=turbo",
+  "num-of-doors=four",
+  "num-of-doors=two",
+  "body-style=convertible",
+  "body-style=hardtop",
+  "body-style=hatchback",
+  "body-style=sedan",
+  "body-style=wagon",
+  "drive-wheels=4wd",
+  "drive-wheels=fwd",
+  "drive-wheels=rwd",
+  "engine-type=dohc",
+  "engine-type=l",
+  "engine-type=ohc",
+  "engine-type=ohcf",
+  "engine-type=ohcv",
+  "engine-type=rotor",
+  "num-of-cylinders=eight",
+  "num-of-cylinders=five",
+  "num-of-cylinders=four",
+  "num-of-cylinders=six",
+  "num-of-cylinders=twelve",
+  "num-of-cylinders=two",
+  "fuel-system=1bbl",
+  "fuel-system=2bbl",
+  "fuel-system=4bbl",
+  "fuel-system=idi",
+  "fuel-system=mfi",
+  "fuel-system=mpfi",
+  "fuel-system=spdi",
+  "fuel-system=spfi"
+ ]
+}
