@@ -19,8 +19,8 @@
     font: inherit; padding: .45rem .5rem; border: 1px solid #cfcac2; border-radius: 6px;
     background: #fff; color: #1b1b1b;
   }
-  .result { margin: 2rem 0 0; padding: 1.25rem 1.4rem; border: 1px solid #e2ddd5; border-radius: 10px; background: #fff; }
-  .price { font-size: 2.1rem; font-weight: 650; margin: 0; }
+  .result { position: sticky; top: 0; z-index: 2; margin: 0 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid #e2ddd5; border-radius: 10px; background: #fff; }
+  .price { font-size: 1.9rem; font-weight: 650; margin: 0; }
   .band { margin: .4rem 0 0; color: #444; font-size: .92rem; }
   .note { margin: 1.4rem 0 0; color: #5a5a5a; font-size: .85rem; }
   footer { margin-top: 2rem; font-size: .82rem; color: #6b6b6b; }
@@ -30,6 +30,11 @@
 <body>
 <h1>What does this car cost?</h1>
 <p class="sub">A regression trained on 201 real cars. Move the numbers and the estimate changes; the model is the one in the repo, running here in your browser.</p>
+
+<div class="result">
+  <p class="price" id="price">-</p>
+  <p class="band" id="band"></p>
+</div>
 
 <form id="car-form">
   <label>Curb weight (lb)<input type="number" data-numeric="curb-weight" min="1400" max="4100" step="1"></label>
@@ -50,11 +55,6 @@
   <label>Fuel system<select data-categorical="fuel-system"></select></label>
   <label>Doors<select data-categorical="num-of-doors"></select></label>
 </form>
-
-<div class="result">
-  <p class="price" id="price">-</p>
-  <p class="band" id="band"></p>
-</div>
 
 <p class="note" id="note">Loading the model...</p>
 
